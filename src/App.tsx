@@ -68,7 +68,7 @@ export default function App() {
       </div>
       <header className="top">
         <h1>What's on your plate?</h1>
-        <p>Say it, snap it or type it. You'll get one easy way to make it better.</p>
+        <p>Say it, snap it or type it. You'll get easy ways to make it better.</p>
       </header>
 
       <main className="column" aria-live="polite">

@@ -1,6 +1,6 @@
 # Healthy Choices
 
-Say, snap or type what you're eating or craving, and get one easy way to make it better. It respects your diet and foods you avoid, and only talks about food.
+Say, snap or type what you're eating or craving, and get easy ways to make it better. It respects your diet and foods you avoid, and only talks about food.
 
 ## How it works
 
