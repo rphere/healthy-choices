@@ -43,3 +43,7 @@ Live at https://healthy.food-choices.workers.dev. The key is stored as a Cloudfl
 ## Limits
 
 `PER_MINUTE` (per visitor) and `PER_DAY` (whole site) are in `wrangler.jsonc`. For a hard spending stop, use an Anthropic key with prepaid credit and auto-reload turned off.
+
+## License
+
+[MIT](LICENSE)

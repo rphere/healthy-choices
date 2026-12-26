@@ -2,6 +2,7 @@
   "name": "healthy-choices",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n site,api vite \"wrangler dev --local --port 8787\"",
