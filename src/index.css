@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ---------- Structure ---------- */
+:root { color-scheme: light; --body: "Bricolage Grotesque Variable", system-ui, sans-serif; }
+body { font-family: var(--body); color: var(--ink); }
+button:not(:disabled), .chip, label.btn { cursor: pointer; }
+:focus-visible, .chip:has(:focus-visible), .btn:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.page { min-height: 100dvh; display: flex; flex-direction: column; position: relative; overflow-x: clip; }
+.column { width: 100%; max-width: 36rem; margin: 0 auto; padding: 0 1.25rem 2rem; display: flex; flex-direction: column; gap: 1.25rem; flex: 1; }
+.top h1 { line-height: 1; text-wrap: balance; }
+.top p { font-size: 1.125rem; line-height: 1.4; text-wrap: balance; }
+.round { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 1rem; }
+.said { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+.said p { align-self: flex-end; max-width: 90%; padding: .625rem 1rem; font-size: 1.125rem; border-radius: 1.25rem 1.25rem .25rem 1.25rem; background: var(--ink); color: #fff; }
+.photo, .plate img { border-radius: 50%; object-fit: cover; aspect-ratio: 1; }
+.photo { width: 13rem; border: 10px solid #fff; box-shadow: 0 4px 14px rgb(0 0 0 / .18); }
+
+.composer { display: flex; flex-direction: column; gap: .75rem; }
+.composer textarea { width: 100%; resize: none; font-size: 1.125rem; line-height: 1.4; outline-offset: 0; }
+.composer textarea::placeholder { color: var(--faint); }
+.actions { display: flex; gap: .5rem; }
+.btn { flex: 1; min-height: 3.5rem; padding: .5rem .75rem; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 650; line-height: 1.15; transition: transform .12s; }
+.btn:active { transform: scale(.98); }
+.btn:disabled, .btn:has(:disabled) { opacity: .55; }
+.btn.wide { width: 100%; flex: none; font-size: 1.125rem; }
+.btn.small { flex: none; align-self: flex-start; min-height: 2.75rem; padding: 0 1.1rem; font-size: .9375rem; }
+.btn.camera { display: none; }
+@media (pointer: coarse) { .btn.camera { display: flex; } }
+.link { align-self: center; padding: .5rem .75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.card { background: #fff; padding: 1.25rem; }
+.message { font-size: 1.125rem; }
+.error { color: #a32313; font-weight: 600; }
+.result { display: flex; flex-direction: column; gap: 1rem; }
+.result h2 { font-size: 1.875rem; line-height: 1.1; text-wrap: balance; margin: .25rem 0 .5rem; }
+.headline > p:last-child { font-size: 1.125rem; }
+.kicker { font-weight: 650; }
+.notes { display: grid; gap: .5rem; }
+.seen, .others > p { font-size: .9375rem; color: var(--soft); }
+.others li { font-weight: 600; padding: .15rem 0; }
+
+.prefs { display: grid; gap: .75rem; }
+.prefs legend, .avoid span { font-weight: 600; font-size: .9375rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .625rem; }
+.chip { padding: .7rem .8rem; font-size: .875rem; font-weight: 600; border-radius: 99px; background: var(--chip); }
+.chip:has(:checked) { background: var(--ink); color: #fff; }
+.avoid { display: flex; align-items: center; gap: .75rem; }
+.avoid span { flex-shrink: 0; }
+/* 16px text stops iPhones zooming in when the field is tapped */
+.avoid input { flex: 1; min-width: 0; padding: .625rem .875rem; font-size: 1rem; border-radius: .75rem; background: var(--chip); }
+.avoid input::placeholder { color: var(--faint); }
+.bottom { font-size: .875rem; line-height: 1.5; }
+.bottom p { max-width: 36rem; margin: 0 auto; padding: 1rem 1.25rem max(1.25rem, env(safe-area-inset-bottom)); }
+
+/* ---------- The market look: the background follows the chosen diet ---------- */
+:root { --ink: #35133f; --soft: #6b4a74; --faint: #7b6482; --focus: #35133f; --chip: #f4eef5; }
+:root { --bg: #ffd447; background: var(--bg); transition: background .5s; }
+.page { overflow: clip; }
+:root:has([data-diet="vegetarian"]) { --bg: #a8d86b; }
+:root:has([data-diet="vegan"]) { --bg: #7fd1a0; }
+:root:has([data-diet="pescatarian"]) { --bg: #86cdea; }
+:root:has([data-diet="meat-eater"]) { --bg: #ffa58a; }
+.top { position: relative; width: 100%; max-width: 36rem; margin: 0 auto; padding: max(2.25rem, env(safe-area-inset-top)) 1.25rem 1.5rem; }
+.top h1 { font-size: clamp(3.1rem, 15vw, 5rem); font-weight: 800; letter-spacing: -.045em; line-height: .88; max-width: 7em; text-wrap: initial; }
+.top p { margin-top: 1rem; max-width: 15rem; font-weight: 500; }
+.column, .bottom { position: relative; }
+.produce { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.produce .art { position: absolute; }
+.produce .p1 { width: 11rem; right: -5rem; top: 5.5rem; animation: roll 60s linear infinite; }
+.produce .p2, .produce .p3, .produce .p4, .produce .p5 { display: none; }
+@media (min-width: 64rem) {
+  .top p { max-width: 19rem; }
+  .produce .p1 { width: 22rem; right: -3rem; top: -4rem; }
+  .produce .p2 { display: block; width: 15rem; left: 4%; top: 5rem; rotate: -18deg; }
+  .produce .p3 { display: block; width: 17rem; left: -4rem; top: 31rem; }
+  .produce .p4 { display: block; width: 12rem; right: 8%; top: 21rem; rotate: 24deg; }
+  .produce .p5 { display: block; width: 14rem; right: -3rem; top: 42rem; }
+}
+@keyframes roll { to { transform: rotate(360deg); } }
+.composer { background: #fff; border-radius: 1.75rem; padding: .875rem; }
+.composer textarea { padding: .75rem .875rem; font-size: 1.375rem; font-weight: 500; border-radius: 1.1rem; }
+.composer > textarea { font-size: 1.125rem; background: var(--chip); }
+.has-photo .plate { display: grid; place-items: center; padding-top: .5rem; }
+.plate img { width: 13rem; }
+.btn { background: var(--chip); border-radius: 1.1rem; }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.primary:disabled { opacity: 1; background: #85708b; }
+.btn.recording { background: #c92f1d; color: #fff; }
+.column > .btn.wide { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
+.card { border-radius: 1.75rem; }
+.result { padding: .5rem .5rem 1.25rem; }
+.headline { background: var(--ink); color: #fff; border-radius: 1.35rem; padding: 1.25rem; }
+.headline h2 { font-size: 2.25rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: .4rem 0 .75rem; }
+.kicker { color: #ffd447; }
+.notes, .others { padding: 0 .875rem; }
+.btn.small { margin-left: .875rem; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

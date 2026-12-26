@@ -1,0 +1,3 @@
+import { defineConfig } from "vitest/config";
+// Separate from vite.config.ts so tests run in plain Node, without the Cloudflare plugin.
+export default defineConfig({ test: { include: ["tests/**/*.test.ts"] } });

@@ -1,0 +1,3 @@
+# Copy to .dev.vars (never committed): cp .dev.vars.example .dev.vars
+# Create the key at https://platform.claude.com with prepaid credit and auto-reload off.
+ANTHROPIC_API_KEY=
