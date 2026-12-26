@@ -33,7 +33,7 @@ export default function App() {
   }, [rounds.length]);
 
   // Only rounds about food count as a meal to follow up on.
-  const meal = rounds.filter((r) => r.reply.status === "food");
+  const meal = rounds.filter((r) => r.reply.status === "food" || r.reply.status === "follow_up");
   const followUp = meal.length > 0;
   const finished = meal.length > MAX_FOLLOW_UPS;
 
@@ -48,10 +48,12 @@ export default function App() {
         avoid,
         history: meal.map((r) => ({
           said: r.said || "(photo only)",
-          answer: r.reply.status === "food" ? `${r.reply.critique.seen}. ${asSentences(r.reply.critique)}`.slice(0, 1500) : "",
+          answer: `${r.reply.status === "food" ? `${r.reply.critique.seen}. ` : ""}${asSentences(r.reply)}`.slice(0, 1500),
         })),
       });
-      if (reply.status === "food" && reply.critique.dietMentioned) setDiet(reply.critique.dietMentioned);
+      const mentioned =
+        reply.status === "food" ? reply.critique.dietMentioned : reply.status === "follow_up" ? reply.followUp.dietMentioned : null;
+      if (mentioned) setDiet(mentioned);
       setRounds((rs) => [...rs, { said, photo, reply }]);
     } catch (err) {
       setError((err as Error).message);

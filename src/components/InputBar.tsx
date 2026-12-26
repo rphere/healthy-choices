@@ -69,7 +69,7 @@ export default function InputBar({ followUp, busy, onSend, onError }: Props) {
       rows={photo || followUp ? 2 : 3}
       maxLength={MAX_TEXT}
       aria-label={followUp ? "Your reply" : "What are you eating or craving?"}
-      placeholder={followUp ? "I don't have any yogurt" : photo ? "Anything to add? (optional)" : "I'm craving ice cream"}
+      placeholder={followUp ? "Missing something? Got a question?" : photo ? "Anything to add? (optional)" : "I'm craving ice cream"}
       onChange={(e) => setText(e.target.value)}
       onKeyDown={(e) => {
         if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) onSubmit(e);

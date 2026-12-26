@@ -37,9 +37,13 @@ export type Critique = {
   dietMentioned: Diet | null;
 };
 
-/** Anything other than "food" carries a fixed message, never the model's own words. */
+/** A short reply to a follow-up. The full critique is already on screen, so this only adds what's new. */
+export type FollowUp = { text: string; ideas: string[]; dietMentioned: Diet | null };
+
+/** Anything other than "food" or "follow_up" carries a fixed message, never the model's own words. */
 export type CritiqueReply =
   | { status: "food"; critique: Critique }
+  | { status: "follow_up"; followUp: FollowUp }
   | { status: "off_topic" | "unclear" | "care"; message: string };
 
 export type TranscribeReply = { text: string };

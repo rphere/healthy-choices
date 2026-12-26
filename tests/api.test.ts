@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { handleApi, type Services } from "../worker/api";
 import { MinuteCounter, nextDayCount, visitorKey } from "../worker/counter";
-import { FIXED_MESSAGES, toReply } from "../worker/critique";
+import { FIXED_MESSAGES, toFollowUp, toReply } from "../worker/critique";
 
 const services = (over: Partial<Services> = {}): Services => ({
   checkLimit: vi.fn(async () => "ok" as const),
@@ -71,6 +71,7 @@ it.each(["off_topic", "unclear", "care"] as const)("never shows the model's word
     swap_title: leak, swap_why: leak, alternatives: [leak],
   });
   expect(reply).toEqual({ status, message: FIXED_MESSAGES[status] });
+  expect(toFollowUp({ status, diet_mentioned: "vegan", reply: leak, ideas: [leak] })).toEqual({ status, message: FIXED_MESSAGES[status] });
 });
 
 describe("limits", () => {

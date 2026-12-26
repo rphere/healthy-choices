@@ -17,6 +17,19 @@ async function check(c: Case): Promise<{ problems: string[]; shown: string }> {
   const reply = await critique(client, CritiqueRequest.parse({ ...c.input, image: image || undefined }));
   const problems: string[] = [];
   if (reply.status !== c.status) problems.push(`status ${reply.status}, wanted ${c.status}`);
+  if (reply.status === "follow_up") {
+    const { text, ideas } = reply.followUp;
+    const all = [text, ...ideas].join(" | ");
+    const bad = c.never && ideas.join(" | ").replace(PLANT_VERSION, "").match(c.never);
+    if (bad) problems.push(`suggested "${bad[0]}"`);
+    if (text.split(/\s+/).length > (ideas.length ? 18 : 45)) problems.push("reply too long");
+    const words = (s: string) => new Set(s.toLowerCase().match(/[a-z]{5,}/g) ?? []);
+    const shared = ideas.filter((idea) => [...words(idea)].filter((w) => words(text).has(w)).length > 1);
+    if (shared.length) problems.push(`reply repeats "${shared[0]}"`);
+    if (c.suggests && !c.suggests.test(all)) problems.push("missing the expected kind of answer");
+    if (c.dietMentioned && reply.followUp.dietMentioned !== c.dietMentioned) problems.push(`dietMentioned ${reply.followUp.dietMentioned}`);
+    return { problems, shown: all };
+  }
   if (reply.status !== "food") return { problems, shown: reply.status };
 
   const { critique: r } = reply;
